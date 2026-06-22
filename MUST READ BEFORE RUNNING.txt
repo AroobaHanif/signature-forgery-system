@@ -1,0 +1,60 @@
+No, it will not run automatically if you just copy-paste the folder to another laptop.
+
+Because your project relies on a Server (XAMPP), a Database (MySQL), and Python, you must set up the "environment" on the new computer first.
+
+Here is the Migration Checklist to make it work on any other laptop:
+
+1. Install the Environment (XAMPP)
+The new laptop needs a web server.
+
+Install XAMPP: Download and install XAMPP on the new machine.
+
+Start Services: Open XAMPP Control Panel and start Apache and MySQL.
+
+2. Move Your Files
+Copy your entire project folder (signature_forgery_system1) into the htdocs folder on the new laptop.
+
+Usually located at: C:\xampp\htdocs\
+
+3. Import the Database
+The new computer doesn't know about your users or signatures yet.
+
+Open your browser and go to http://localhost/phpmyadmin.
+
+Create a new database named signature_forgery_system (must match the name in db.php).
+
+Click Import.
+
+Choose the signature_forgery_system.sql file from your project folder and click Go.
+
+4. Install Python & Libraries
+The AI won't work without Python and the specific libraries.
+
+Install Python: Download Python (check "Add Python to PATH" during installation).
+
+Install Libraries: Open Command Prompt (cmd) and type:
+
+Bash
+pip install numpy tensorflow opencv-python scipy pillow
+5. 🚨 CRITICAL: Update Hardcoded Paths
+This is the #1 reason it will fail. Your code contains "hardcoded" paths specific to your current laptop. You must update them on the new machine.
+
+Open verify_signature.php on the new laptop and change these lines:
+
+PHP
+// ❌ OLD PATH (Works only on your laptop)
+$PYTHON = 'C:\\Users\\PC\\AppData\\Local\\Programs\\Python\\Python311\\python.exe';
+
+// ✅ NEW PATH (Find where Python is installed on the new laptop)
+// You can find it by typing "where python" in the new laptop's CMD.
+$PYTHON = 'C:\\Users\\NewUser\\AppData\\Local\\Programs\\Python\\Python39\\python.exe';
+Also check these:
+
+PHP
+// Make sure these point to the correct folder on the new XAMPP
+$MODEL_DIR   = 'C:\\xampp\\htdocs\\signature_forgery_system1\\model';
+$SCRIPT_PATH = 'C:\\xampp\\htdocs\\signature_forgery_system1\\verify_signature_api.py';
+6. Final Check
+Once you have done these 5 steps, open the browser on the new laptop and go to: http://localhost/signature_forgery_system1/login.php
+
+Supervisor's Tip: For your presentation, if you are using a university computer, setup everything 1 hour before. Do not assume it will just work from a USB stick!

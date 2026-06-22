@@ -1,0 +1,130 @@
+/* === GLOBAL RESET === */
+:root {
+    --bg-dark: #0b0f19;
+    --bg-panel: rgba(255, 255, 255, 0.05);
+    --primary: #00ffb3;
+    --danger: #ff4e4e;
+    --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+* { box-sizing: border-box; outline: none; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: radial-gradient(circle at 50% 10%, #1a2236 0%, #0b0f19 80%);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a { text-decoration: none; transition: 0.3s; color: var(--primary); }
+
+/* === HEADER (Responsive & Compact) === */
+.logo-header {
+    background: rgba(11, 15, 25, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: var(--glass-border);
+    padding: 0 20px;
+    height: 60px; /* Slimmer header */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.logo-container { display: flex; align-items: center; }
+.logo-image { height: 30px !important; width: auto !important; margin-right: 10px; }
+.logo-header h1 { font-size: 16px; margin: 0; color: white; white-space: nowrap; font-weight: 600; }
+
+/* === MAIN LAYOUT (The "Gemini" Center Column) === */
+.main-wrapper {
+    flex: 1;
+    width: 100%;
+    max-width: 900px; /* Constraints content width */
+    margin: 0 auto;   /* Centers it */
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* === GRID SYSTEM (Responsive) === */
+.dashboard-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+/* === CARDS (Fluid) === */
+.card, .menu-card, .container, .container-verify, .login-box {
+    background: var(--bg-panel);
+    backdrop-filter: blur(16px);
+    border: var(--glass-border);
+    border-radius: 16px;
+    color: white;
+    padding: 30px;
+    text-align: center;
+    width: 100%;
+    /* On desktop, cards share space. On mobile, they take full width */
+    flex: 1 1 300px; 
+    max-width: 100%;
+}
+
+/* === MENU CARDS === */
+.menu-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    min-height: 250px; /* consistent height */
+}
+.menu-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.08); }
+.icon { font-size: 48px; margin-bottom: 20px; }
+
+/* === UPLOAD ZONES === */
+.upload-area {
+    background: rgba(0,0,0,0.2);
+    border: 2px dashed rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    margin-bottom: 20px;
+    position: relative;
+}
+.upload-area:hover { border-color: var(--primary); background: rgba(0, 255, 179, 0.05); }
+.upload-area input[type="file"] { position: absolute; width: 100%; height: 100%; top: 0; left: 0; opacity: 0; cursor: pointer; }
+
+/* === BUTTONS === */
+.btn-green { background: linear-gradient(135deg, #00ffb3 0%, #00cc8e 100%); color: #000; padding: 12px; border-radius: 8px; font-weight: bold; width:100%; border:none; cursor:pointer; display:block; }
+.btn-red { background: linear-gradient(135deg, #ff4e4e 0%, #d63030 100%); color: white; padding: 12px; border-radius: 8px; font-weight: bold; width:100%; border:none; cursor:pointer; display:block; }
+.btn-dark { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 6px 15px; border-radius: 6px; font-size: 13px; cursor:pointer; }
+
+/* === MOBILE OPTIMIZATIONS === */
+@media (max-width: 600px) {
+    .main-wrapper { padding: 20px; }
+    .logo-header { padding: 0 15px; }
+    .logo-header h1 span { display: none; } /* Hide subtitle on small screens */
+    .dashboard-grid { flex-direction: column; } /* Stack cards vertically */
+    .menu-card { min-height: auto; padding: 25px; flex-direction: row; text-align: left; justify-content: flex-start; gap: 20px; }
+    .icon { font-size: 30px; margin: 0; }
+    .btn-green, .btn-red { width: auto; padding: 8px 15px; margin-left: auto; }
+}
+/* ADD THIS AT THE BOTTOM OF style.css */
+
+.header-btn, .logo-header .btn-red {
+    width: auto !important;       /* Stop it from stretching */
+    padding: 8px 25px !important; /* Smaller padding */
+    margin: 0 !important;         /* Remove extra margin */
+    font-size: 13px !important;   /* Neat text size */
+    display: inline-block;
+}
